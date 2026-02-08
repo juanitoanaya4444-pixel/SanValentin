@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<title>San Valentín 💖</title>
+<style>
+body {
+  background: #fff0f5;
+  font-family: Arial, sans-serif;
+  text-align: center;
+  padding: 20px;
+}
+h1 {
+  font-size: 2.5em;
+  color: #e91e63;
+  margin-bottom: 20px;
+  transition: opacity 0.3s;
+}
+img {
+  width: 70%;
+  max-width: 420px;
+  border-radius: 18px;
+  margin-bottom: 20px;
+}
+#buttons {
+  display: flex;
+  justify-content: center;
+  gap: 50px;
+  margin-top: 20px;
+}
+button {
+  font-size: 3em;
+  padding: 20px 50px;
+  border-radius: 20px;
+  border: none;
+  cursor: pointer;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+#si { background: #4caf50; color: white; }
+#no { background: #f44336; color: white; }
+#fraseNo {
+  font-size: 1.8em;
+  margin-top: 15px;
+  min-height: 2em;
+  display: block;
+}
+#finalText {
+  display: none;
+  font-size: 2em;
+  margin-top: 15px;
+}
+</style>
+</head>
+<body>
+
+<h1 id="titulo">Catherine, ¿Quieres ser mi San Valentín? 💖</h1>
+
+<img id="img" src="https://i.imgur.com/1PiOro2.jpeg">
+
+<div id="buttons">
+  <button id="si">SÍ 💘</button>
+  <button id="no">NO 💔</button>
+</div>
+
+<span id="fraseNo"></span>
+
+<img id="finalImg" src="https://i.imgur.com/7O3BoJL.jpeg" style="display:none;">
+
+<div id="finalText">
+  💞 Me portaré bien, te lo prometo 💞<br>
+  ❤️ TE AMO PRECIOSA ❤️
+</div>
+
+<script>
+const gatos = [
+ "https://i.imgur.com/ZXxyMdv.png",
+ "https://i.imgur.com/Qr6cAr0.jpeg",
+ "https://i.imgur.com/sIvgUHV.png",
+ "https://i.imgur.com/JPExs4H.jpeg",
+ "https://i.imgur.com/MUrGRXI.png",
+ "https://i.imgur.com/garSzac.png",
+ "https://i.imgur.com/4esGpl6.jpeg",
+ "https://i.imgur.com/VxMKN9H.jpeg",
+ "https://i.imgur.com/sfClwKz.jpeg",
+ "https://i.imgur.com/Awy6cEu.jpeg"  // Gato Yupi
+];
+
+const textos = [
+ "Ándale no seas así 🥺",
+ "Aceptameee 😿",
+ "Te voy a dar besitos 😘",
+ "Te invito a comer algo 🍕",
+ "Te compro lo que quieras 🛍️",
+ "Seré el mejor 💪",
+ "Te invito a donde tú digas 🚗",
+ "Tú mandas princesa 👑",
+ "Aceptaaa 😭",
+ "Me voy a poner triste 🥺",       // 10
+ "Ay si no quieres pues ya qué 😞", // 11
+ "¿Creíste que sería fácil? 😼",   // 12
+ "Ya di que sí 💖"
+];
+
+let siScale = 1;
+let noScale = 1;
+
+let rotadas = textos.slice(0,9).sort(() => Math.random() - 0.5);
+let rotIndex = 0;
+let serieIndex = 10;
+
+const btnSi = document.getElementById("si");
+const btnNo = document.getElementById("no");
+const img = document.getElementById("img");
+const fraseNo = document.getElementById("fraseNo");
+const finalImg = document.getElementById("finalImg");
+const finalText = document.getElementById("finalText");
+const titulo = document.getElementById("titulo");
+
+btnNo.onclick = () => {
+  const gatoElegido = Math.floor(Math.random() * gatos.length);
+  img.src = gatos[gatoElegido];
+
+  // Si es el último gato (Yupi)
+  if(gatoElegido === gatos.length - 1){
+    titulo.style.opacity = 0; // desaparece el título
+  }
+
+  // Decidir frase
+  let frase = "";
+  if (serieIndex <= 12) {
+    frase = textos[serieIndex];
+    serieIndex++;
+  } else {
+    frase = rotadas[rotIndex];
+    rotIndex++;
+    if(rotIndex >= rotadas.length) rotIndex = 0;
+  }
+
+  fraseNo.textContent = frase;
+
+  const angle = Math.floor(Math.random() * 31) - 15;
+  btnNo.style.transform = `scale(${noScale}) rotate(${angle}deg)`;
+  noScale -= 0.05;
+  if (noScale < 0.5) noScale = 0.5;
+
+  btnNo.textContent = "NO 💔";
+};
+
+btnSi.onclick = () => {
+  siScale += 0.8;
+  btnSi.style.transform = `scale(${siScale})`;
+  btnSi.style.boxShadow = `0 0 ${siScale*10}px #4caf50`;
+
+  if(siScale > 3.5){
+    document.getElementById("buttons").style.display = "none";
+    img.style.display = "none";
+    fraseNo.style.display = "none";
+    finalImg.style.display = "block";
+    finalText.style.display = "block";
+    titulo.style.opacity = 0;
+  }
+};
+</script>
+
+</body>
+</html>
